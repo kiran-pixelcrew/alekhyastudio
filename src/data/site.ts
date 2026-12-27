@@ -10,7 +10,7 @@ export const site = {
   email: "saishashiby@gmail.com",
   phone: "+91 9986563999",
   whatsapp: "https://wa.me/9986563999",
-  instagram: "https://www.instagram.com/alekhyadancephoto",
+  instagram: "https://www.instagram.com/alekhyadancephotography",
   location: "Bangalore, India",
   calendly: "https://calendly.com/",
 } as const;
