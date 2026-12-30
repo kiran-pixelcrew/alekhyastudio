@@ -36,6 +36,41 @@ export default async function VideographyPage() {
         </div>
       </PageHero>
 
+      <section className="px-5 py-16 md:px-8 md:py-24">
+        <FadeIn className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Watch"
+            title="Nrityankur Dance Academy 2026"
+            description="A performance film from Alekhya Studio."
+          />
+          <div className="relative mt-10 aspect-video w-full overflow-hidden border border-charcoal/10 bg-charcoal">
+            <iframe
+              src="https://www.youtube.com/embed/J66nzmrtnPE"
+              title="Nrityankur Dance Academy 2026 I Alekhya Dance Photography I Alekhya Studio"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              loading="lazy"
+              className="absolute inset-0 h-full w-full"
+            />
+          </div>
+          <div className="mt-16">
+            <SectionHeading title="Siri Gannadam Gelge I Alekhya Dance Photography ! Alekhya Studio" />
+            <div className="relative mt-10 aspect-video w-full overflow-hidden border border-charcoal/10 bg-charcoal">
+              <iframe
+                src="https://www.youtube.com/embed/t_zHCrayH0M"
+                title="Siri Gannadam Gelge I Alekhya Dance Photography ! Alekhya Studio"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+          </div>
+        </FadeIn>
+      </section>
+
       {videos.length > 0 ? (
         <section className="px-5 py-16 md:px-8 md:py-24">
           <FadeIn className="mx-auto max-w-7xl">
@@ -82,9 +117,6 @@ export default async function VideographyPage() {
             .
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button href={service.cta.href} variant="primary" size="lg">
-              {service.cta.label}
-            </Button>
             <Button href={site.whatsapp} external variant="ghost" size="lg">
               WhatsApp
             </Button>
