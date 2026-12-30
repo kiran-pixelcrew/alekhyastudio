@@ -3,6 +3,13 @@ import { jsonError, requireAdmin } from "@/lib/admin-api";
 import { GALLERY_FOLDERS } from "@/lib/cloudinary";
 import { GalleryImage } from "@/models/GalleryImage";
 
+const OFFSET_LIMIT = 4000;
+
+function clampOffset(value: unknown) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return Math.max(-OFFSET_LIMIT, Math.min(OFFSET_LIMIT, Math.round(value)));
+}
+
 export async function GET(request: Request) {
   const { error } = await requireAdmin();
   if (error) return error;
@@ -76,6 +83,13 @@ export async function PATCH(request: Request) {
   if (typeof data.mobilePosition === "string") {
     updates.mobilePosition = data.mobilePosition.trim();
   }
+  const offsetX = clampOffset(data.offsetX);
+  const offsetY = clampOffset(data.offsetY);
+  if (offsetX !== null) updates.offsetX = offsetX;
+  if (offsetY !== null) updates.offsetY = offsetY;
+  if (typeof data.zoom === "number" && Number.isFinite(data.zoom)) {
+    updates.zoom = Math.max(0.5, Math.min(2, data.zoom));
+  }
 
   const current = await GalleryImage.findById(id).lean();
   if (!current) return jsonError("Image not found.", 404);
@@ -96,6 +110,54 @@ export async function PATCH(request: Request) {
   }
 
   return NextResponse.json({ image });
+}
+
+export async function PUT(request: Request) {
+  const { error } = await requireAdmin();
+  if (error) return error;
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonError("Invalid request body.");
+  }
+
+  if (!body || typeof body !== "object") {
+    return jsonError("Invalid request body.");
+  }
+
+  const data = body as Record<string, unknown>;
+  const folder =
+    typeof data.folder === "string" &&
+    (GALLERY_FOLDERS as readonly string[]).includes(data.folder)
+      ? data.folder
+      : "";
+  const order = Array.isArray(data.order)
+    ? data.order.filter((id): id is string => typeof id === "string" && id.length > 0)
+    : [];
+
+  if (!folder) return jsonError("Folder is required.");
+  if (order.length === 0) return jsonError("Image order is required.");
+
+  const images = await GalleryImage.find({
+    folder,
+    _id: { $in: order },
+  })
+    .select("_id")
+    .lean();
+
+  if (images.length !== order.length) {
+    return jsonError("One or more images could not be reordered.");
+  }
+
+  await Promise.all(
+    order.map((id, index) =>
+      GalleryImage.updateOne({ _id: id, folder }, { $set: { sortOrder: index + 1 } }),
+    ),
+  );
+
+  return NextResponse.json({ ok: true });
 }
 
 export async function DELETE(request: Request) {

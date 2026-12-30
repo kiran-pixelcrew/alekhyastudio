@@ -35,6 +35,11 @@ export default async function WorkPage() {
       alt: image.alt,
       src: image.src,
       aspect: image.aspect,
+      width: image.width,
+      height: image.height,
+      offsetX: image.offsetX,
+      offsetY: image.offsetY,
+      zoom: image.zoom,
     }));
     items = [...photoItems, ...nonPhoto];
   }

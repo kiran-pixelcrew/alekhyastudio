@@ -91,35 +91,17 @@ const featuredLayouts: Record<number, string[]> = {
   ],
 };
 
-export type PhotoSectionKind = "trio" | "split";
-
 export type PhotoSection<T> = {
-  kind: PhotoSectionKind;
   items: T[];
   startIndex: number;
 };
 
-/**
- * Photography gallery repeats two layouts only:
- * 1. three equal portraits
- * 2. tall portrait, two stacked frames, tall portrait
- */
-export function getPhotoSectionKind(sectionIndex: number): PhotoSectionKind {
-  return sectionIndex % 2 === 0 ? "trio" : "split";
-}
-
+/** Photography gallery repeats one layout: a row of three equal portraits. */
 export function groupPhotoSections<T>(items: T[]): PhotoSection<T>[] {
   const sections: PhotoSection<T>[] = [];
-  let index = 0;
-  let sectionIndex = 0;
 
-  while (index < items.length) {
-    const kind = getPhotoSectionKind(sectionIndex);
-    const size = kind === "trio" ? 3 : 4;
-    const slice = items.slice(index, index + size);
-    sections.push({ kind, items: slice, startIndex: index });
-    index += slice.length;
-    sectionIndex += 1;
+  for (let index = 0; index < items.length; index += 3) {
+    sections.push({ items: items.slice(index, index + 3), startIndex: index });
   }
 
   return sections;

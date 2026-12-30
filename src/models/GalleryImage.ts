@@ -39,6 +39,11 @@ const GalleryImageSchema = new Schema(
     },
     desktopPosition: { type: String, default: "" },
     mobilePosition: { type: String, default: "" },
+    /** Pixel offset from the Work gallery slot, applied on the public site. */
+    offsetX: { type: Number, default: 0 },
+    offsetY: { type: Number, default: 0 },
+    /** Manual size inside the slot: 1 fills it, smaller shrinks the photo. */
+    zoom: { type: Number, default: 1 },
   },
   { timestamps: true },
 );
@@ -60,6 +65,8 @@ if (
   existing &&
   (!existing.schema.path("displayAspect") ||
     !existing.schema.path("heroTarget") ||
+    !existing.schema.path("offsetX") ||
+    !existing.schema.path("zoom") ||
     !folderEnum?.enumValues?.includes("about"))
 ) {
   delete models.GalleryImage;

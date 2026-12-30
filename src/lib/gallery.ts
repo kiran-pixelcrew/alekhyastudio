@@ -149,6 +149,11 @@ export async function getSelectedWorkImages() {
         image.width,
         image.height,
       ),
+      width: image.width || undefined,
+      height: image.height || undefined,
+      offsetX: typeof image.offsetX === "number" ? image.offsetX : 0,
+      offsetY: typeof image.offsetY === "number" ? image.offsetY : 0,
+      zoom: typeof image.zoom === "number" ? image.zoom : 1,
     }));
   } catch (error) {
     console.error("Failed to load work images from database:", error);

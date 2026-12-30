@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { AdminButton } from "@/components/admin/AdminButton";
 import { useAdminUi } from "@/components/admin/AdminUi";
+import { WorkGalleryPreview } from "@/components/admin/WorkGalleryPreview";
 import {
   GALLERY_FOLDERS,
   GALLERY_FOLDER_LABELS,
@@ -147,6 +148,8 @@ export default function AdminImagesPage() {
   const [dragId, setDragId] = useState<string | null>(null);
   const [reordering, setReordering] = useState(false);
   const loadRequestId = useRef(0);
+  const [previewVersion, setPreviewVersion] = useState(0);
+  const refreshPreview = () => setPreviewVersion((current) => current + 1);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const fieldClass =
@@ -211,6 +214,7 @@ export default function AdminImagesPage() {
       setUploadHeroTarget("desktop");
       if (fileInputRef.current) fileInputRef.current.value = "";
       toast("Photo uploaded and shown on the site.", "success");
+      refreshPreview();
       setLoading(true);
       setFolder(uploadFolder);
       if (folder === uploadFolder) {
@@ -247,6 +251,7 @@ export default function AdminImagesPage() {
       nextSelected ? "Photo is now on the site." : "Photo is hidden from the site.",
       "success",
     );
+    refreshPreview();
     if (image.folder === "about") {
       await load();
     }
@@ -358,6 +363,7 @@ export default function AdminImagesPage() {
       cancelEdit();
       await load();
     } finally {
+      refreshPreview();
       setSavingEdit(false);
     }
   }
@@ -394,6 +400,7 @@ export default function AdminImagesPage() {
       }
 
       toast("Photo order updated.", "success");
+      refreshPreview();
     } finally {
       setReordering(false);
     }
@@ -451,6 +458,7 @@ export default function AdminImagesPage() {
       return;
     }
     toast("Photo deleted.", "success");
+    refreshPreview();
     await load();
   }
 
@@ -601,6 +609,16 @@ export default function AdminImagesPage() {
           </AdminButton>
         ))}
       </div>
+
+      {!folder || folder === "work" ? (
+        <WorkGalleryPreview
+          version={previewVersion}
+          onSaved={() => {
+            refreshPreview();
+            void load();
+          }}
+        />
+      ) : null}
 
       {loading ? (
         <p className="text-charcoal-muted">Loading photos…</p>

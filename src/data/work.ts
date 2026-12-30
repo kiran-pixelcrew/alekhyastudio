@@ -22,6 +22,9 @@ export type WorkItem = {
   href?: string;
   width?: number;
   height?: number;
+  offsetX?: number;
+  offsetY?: number;
+  zoom?: number;
 };
 
 /** Local /images/work files were removed; photography now comes from admin uploads. */

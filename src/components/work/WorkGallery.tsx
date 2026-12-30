@@ -8,9 +8,9 @@ import {
   type WorkCategory,
   type WorkItem,
 } from "@/data/work";
-import { ImageWatermark } from "@/components/shared/ImageWatermark";
 import { GalleryLightbox } from "@/components/work/GalleryLightbox";
 import { PhotoBento } from "@/components/work/PhotoBento";
+import { FeaturedFilms } from "@/components/videography/FeaturedFilms";
 import { VideoShowcase } from "@/components/videography/VideoShowcase";
 import type { PublicVideo } from "@/lib/videos";
 
@@ -90,18 +90,22 @@ export function WorkGallery({ items, videos }: WorkGalleryProps) {
             alt: item.alt,
             aspect: item.aspect,
             title: item.title,
+            width: item.width,
+            height: item.height,
+            offsetX: item.offsetX,
+            offsetY: item.offsetY,
+            zoom: item.zoom,
           }))}
         />
       ) : isVideography ? (
-        videos.length > 0 ? (
+        <div className="space-y-16">
+          <div>
+            <FeaturedFilms />
+          </div>
           <VideoShowcase videos={videos} />
-        ) : (
-          <p className="text-charcoal-muted">
-            Performance films will appear here once they are uploaded.
-          </p>
-        )
+        </div>
       ) : (
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 items-start">
           {filtered.map((item, index) => {
             const canLightbox = !item.href;
 
@@ -111,23 +115,23 @@ export function WorkGallery({ items, videos }: WorkGalleryProps) {
                   {canLightbox ? (
                     <button
                       type="button"
-                      className="img-zoom relative block aspect-[16/10] w-full overflow-hidden text-left"
+                      className="relative block w-full text-left"
                       onClick={() => setLightboxIndex(index)}
                       aria-label={`View ${item.title} fullscreen`}
                     >
                       <Image
                         src={item.src}
                         alt={item.alt}
-                        fill
+                        width={1600}
+                        height={1000}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-center"
+                        className="block h-auto w-full"
                         loading="lazy"
                         unoptimized={
                           item.src.startsWith("/images/") ||
                           item.src.includes("res.cloudinary.com")
                         }
                       />
-                      <ImageWatermark />
                       <span className="pointer-events-none absolute inset-0 bg-charcoal/0 transition group-hover:bg-charcoal/15" />
                     </button>
                   ) : (
@@ -135,22 +139,22 @@ export function WorkGallery({ items, videos }: WorkGalleryProps) {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="img-zoom relative block aspect-[16/10] overflow-hidden"
+                      className="relative block"
                       aria-label={`Visit ${item.title} website`}
                     >
                       <Image
                         src={item.src}
                         alt={item.alt}
-                        fill
+                        width={1600}
+                        height={1000}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-top"
+                        className="block h-auto w-full"
                         loading="lazy"
                         unoptimized={
                           item.src.startsWith("/images/") ||
                           item.src.includes("res.cloudinary.com")
                         }
                       />
-                      <ImageWatermark />
                       <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent pb-5 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                         <span className="inline-flex items-center justify-center rounded-full bg-button px-5 py-2.5 text-sm font-medium text-cream">
                           Visit Website

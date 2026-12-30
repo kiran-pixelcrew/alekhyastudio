@@ -17,6 +17,11 @@ export default async function HomePage() {
           src: image.src,
           alt: image.alt,
           aspect: image.aspect,
+          width: image.width,
+          height: image.height,
+          offsetX: image.offsetX,
+          offsetY: image.offsetY,
+          zoom: image.zoom,
         }))
       : withBustedSrc(workPhotographyItems.slice(0, 14)).map((item) => ({
           id: item.id,

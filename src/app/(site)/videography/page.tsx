@@ -4,6 +4,7 @@ import { Button } from "@/components/shared/Button";
 import { CTABanner } from "@/components/shared/CTABanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { FeaturedFilms } from "@/components/videography/FeaturedFilms";
 import { VideoShowcase } from "@/components/videography/VideoShowcase";
 import { getService } from "@/data/services";
 import { site } from "@/data/site";
@@ -38,36 +39,7 @@ export default async function VideographyPage() {
 
       <section className="px-5 py-16 md:px-8 md:py-24">
         <FadeIn className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Watch"
-            title="Nrityankur Dance Academy 2026"
-            description="A performance film from Alekhya Studio."
-          />
-          <div className="relative mt-10 aspect-video w-full overflow-hidden border border-charcoal/10 bg-charcoal">
-            <iframe
-              src="https://www.youtube.com/embed/J66nzmrtnPE"
-              title="Nrityankur Dance Academy 2026 I Alekhya Dance Photography I Alekhya Studio"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              loading="lazy"
-              className="absolute inset-0 h-full w-full"
-            />
-          </div>
-          <div className="mt-16">
-            <SectionHeading title="Siri Gannadam Gelge I Alekhya Dance Photography ! Alekhya Studio" />
-            <div className="relative mt-10 aspect-video w-full overflow-hidden border border-charcoal/10 bg-charcoal">
-              <iframe
-                src="https://www.youtube.com/embed/t_zHCrayH0M"
-                title="Siri Gannadam Gelge I Alekhya Dance Photography ! Alekhya Studio"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                loading="lazy"
-                className="absolute inset-0 h-full w-full"
-              />
-            </div>
-          </div>
+          <FeaturedFilms />
         </FadeIn>
       </section>
 

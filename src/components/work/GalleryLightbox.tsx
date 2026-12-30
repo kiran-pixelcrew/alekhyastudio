@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import type { WorkItem } from "@/data/work";
-import { ImageWatermark } from "@/components/shared/ImageWatermark";
 
 type GalleryLightboxProps = {
   items: WorkItem[];
@@ -111,7 +110,6 @@ export function GalleryLightbox({
           }
           priority
         />
-        <ImageWatermark className="bottom-4 right-4 md:bottom-6 md:right-6 opacity-70" />
       </div>
     </div>,
     document.body,
