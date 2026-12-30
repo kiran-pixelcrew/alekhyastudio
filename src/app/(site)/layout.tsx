@@ -9,6 +9,9 @@ export default function SiteLayout({
 }>) {
   return (
     <>
+      <noscript>
+        <style>{`.reveal,.fade-up,.letter-char,.hero-fade{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
       <Header />
       <main id="main" className="flex-1">
         {children}

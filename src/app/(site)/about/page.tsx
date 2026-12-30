@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/shared/PageHero";
+import Image from "next/image";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/shared/Button";
 import { CTABanner } from "@/components/shared/CTABanner";
+import { LetterReveal } from "@/components/shared/LetterReveal";
 import { about } from "@/data/about";
 import { site } from "@/data/site";
+import { getSelectedAboutImage } from "@/lib/gallery";
 
 export const metadata: Metadata = {
   title: "About",
@@ -12,40 +14,81 @@ export const metadata: Metadata = {
     "Founded by a dancer, choreographer, photographer, and designer, Alekhya Studio brings every creative service under one artistic vision.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const introImage = await getSelectedAboutImage();
+
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        title="About Alekhya Studio"
-        description="Artists creating for artists—bringing your performances, milestones, and creative journey to life through photography, films, design, and digital experiences."
-      />
-
-      <section className="px-5 py-16 md:px-8 md:py-24">
-        <div className="mx-auto max-w-3xl">
-          <FadeIn>
-            <div className="space-y-6 text-lg leading-relaxed text-charcoal-muted">
-              {about.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+      <section className="bg-cream px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-36">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 md:grid-cols-[auto_1fr] md:gap-12 lg:gap-12">
+          <div
+            className="hero-fade"
+            style={{ animationDelay: "80ms" }}
+          >
+            <div className="aspect-[5/7] w-3/4 overflow-hidden bg-cream-deep md:w-[456px] md:max-w-full">
+              <Image
+                src={introImage.src}
+                alt={introImage.alt}
+                width={introImage.width}
+                height={introImage.height}
+                className="h-full w-full object-cover"
+                sizes="(max-width: 768px) 75vw, 456px"
+                unoptimized={
+                  introImage.src.startsWith("/images/") ||
+                  introImage.src.includes("res.cloudinary.com")
+                }
+                priority
+              />
             </div>
-          </FadeIn>
+            <div className="mt-5 w-full text-left">
+              <p className="font-display text-2xl leading-tight text-charcoal">
+                {about.founder.name}
+              </p>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-charcoal-muted">
+                {about.founder.designation}
+              </p>
+            </div>
+          </div>
 
-          <FadeIn>
-            <p className="mt-10 font-display text-3xl leading-snug text-charcoal md:text-4xl">
-              {about.headline}
+          <div className="self-start text-left">
+            <h1 className="max-w-4xl font-display text-4xl leading-[1.12] tracking-tight text-charcoal sm:text-5xl md:text-6xl">
+              <LetterReveal text="About Alekhya Studio" delay={80} />
+            </h1>
+            <p
+              className="hero-fade mt-4 max-w-2xl text-base leading-relaxed text-charcoal-muted md:text-lg"
+              style={{ animationDelay: "220ms" }}
+            >
+              Artists creating for artists—bringing your performances,
+              milestones, and creative journey to life through photography,
+              films, and digital experiences.
             </p>
-          </FadeIn>
 
+            <FadeIn className="mt-10">
+              <div className="space-y-6 text-lg leading-relaxed text-charcoal-muted">
+                {about.intro.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </FadeIn>
+
+            <FadeIn>
+              <p className="mt-10 font-display text-3xl leading-snug text-charcoal md:text-4xl">
+                {about.headline}
+              </p>
+            </FadeIn>
+
+            <FadeIn>
+              <div className="mt-10 space-y-6 text-lg leading-relaxed text-charcoal-muted">
+                {about.story.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-16 max-w-7xl text-left md:mt-20">
           <FadeIn>
-            <div className="mt-10 space-y-6 text-lg leading-relaxed text-charcoal-muted">
-              {about.story.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </FadeIn>
-
-          <FadeIn className="mt-16">
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-terracotta">
               How We Work
             </p>
@@ -67,8 +110,8 @@ export default function AboutPage() {
           </FadeIn>
 
           <FadeIn className="mt-12">
-            <Button href="/contact" variant="primary">
-              Start a Project
+            <Button href="/contact" variant="primary" size="lg" arrow>
+              Book your event
             </Button>
           </FadeIn>
         </div>

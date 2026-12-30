@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Figtree } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { ProtectImages } from "@/components/shared/ProtectImages";
 import { site } from "@/data/site";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
-const display = Cormorant_Garamond({
+const display = Manrope({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const body = Figtree({
+const body = Manrope({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -21,7 +21,7 @@ const body = Figtree({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.displayName} | Dance Photography, Invitation Design & Artist Portfolio Websites`,
+    default: `${site.displayName} | Dance Photography, Videography & Artist Portfolio Websites`,
     template: `%s · ${site.displayName}`,
   },
   description: site.description,
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     "Bharatanatyam photographer",
     "Kathak performance photographer",
     "arangetram photography",
-    "arangetram invitation design",
-    "dance event poster design",
+    "dance videography Bangalore",
+    "arangetram videography",
     "portfolio website for dancers",
     "website design for performing artists",
     "choreographer portfolio website",
@@ -58,7 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} h-full`}>
-      <body className="grain-overlay relative min-h-full flex flex-col antialiased">
+      <body className="relative min-h-full flex flex-col antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

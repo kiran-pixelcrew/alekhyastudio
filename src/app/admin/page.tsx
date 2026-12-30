@@ -94,7 +94,7 @@ export default function AdminOverviewPage() {
         <StatCard
           label="Images"
           value={stats.imagesSelected}
-          hint={`${stats.imagesTotal} uploaded · selected on site`}
+          hint={`${stats.imagesTotal} uploaded · shown on site`}
         />
       </div>
 

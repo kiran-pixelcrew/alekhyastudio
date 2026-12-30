@@ -30,7 +30,7 @@ export default async function VideographyPage() {
           <Button href={service.cta.href} variant="primary" size="lg">
             {service.cta.label}
           </Button>
-          <Button href="/work" variant="secondary" size="lg">
+          <Button href="/work?category=videography" variant="secondary" size="lg">
             See Our Work
           </Button>
         </div>
@@ -62,7 +62,7 @@ export default async function VideographyPage() {
             {service.highlights.map((item) => (
               <li
                 key={item}
-                className="border border-charcoal/10 bg-cream-soft p-6"
+                className="rounded-3xl bg-cream-soft p-6"
               >
                 <h3 className="font-display text-xl text-charcoal">{item}</h3>
               </li>
@@ -74,7 +74,7 @@ export default async function VideographyPage() {
             around your art form — not generic event videography. Browse related
             work in{" "}
             <a
-              href="/work"
+              href="/work?category=videography"
               className="font-medium text-button underline-offset-4 hover:underline"
             >
               Our Work

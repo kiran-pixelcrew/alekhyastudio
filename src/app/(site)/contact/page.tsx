@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Tell us what you're creating—we'll take care of the rest. Dance photography, videography, invitation design, portfolio websites, and creative identity by Alekhya Studio.",
+    "Tell us what you're creating—we'll take care of the rest. Dance photography, videography, portfolio websites, and creative identity by Alekhya Studio.",
 };
 
 export default function ContactPage() {
@@ -17,11 +17,8 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Start Your Creative Journey"
-        description="Tell us what you're creating—we'll take care of the rest. Whether it's dance photography, videography, invitation design, a portfolio website, or a complete creative identity, we're here to make the journey seamless—from your first idea to the final applause."
+        description="Tell us what you're creating—we'll take care of the rest. Whether it's dance photography, videography, a portfolio website, or a complete creative identity, we're here to make the journey seamless—from your first idea to the final applause."
       >
-        <Button href="#message" variant="primary" size="lg">
-          Start a Project →
-        </Button>
       </PageHero>
 
       <section className="px-5 py-16 md:px-8 md:py-24">

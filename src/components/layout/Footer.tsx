@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { footerLinks, site } from "@/data/site";
-import { workPhotographyItems } from "@/data/work";
-import { withBustedSrc } from "@/lib/publicAsset";
-
-const feed = withBustedSrc(workPhotographyItems.slice(0, 6));
+import { Button } from "@/components/shared/Button";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { NavSlideLink } from "@/components/shared/NavSlideLink";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -20,33 +19,39 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-charcoal text-cream/80">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(193,80,46,0.18),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(31,75,74,0.35),transparent_45%)]"
-      />
+    <footer className="bg-charcoal text-cream">
+      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+        <FadeIn>
+          <h2 className="max-w-3xl font-display text-4xl tracking-tight text-cream md:text-6xl">
+            Let&apos;s start creating together
+          </h2>
+          <div className="mt-8">
+            <Button href="/contact" variant="secondary" size="lg">
+              Let&apos;s talk ↗
+            </Button>
+          </div>
+        </FadeIn>
 
-      <div className="relative mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-16">
-        <div className="grid gap-10 pt-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,0.7fr))] lg:gap-12">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" aria-label={`${site.displayName} home`} className="flex font-display text-2xl tracking-tight transition-colors md:text-[1.7rem] items-center gap-2">
-              {/* <Image
-                src="/logo1.svg"
-                alt="Alekhya Studio"
-                width={224}
-                height={32}
-                className="h-8 w-auto md:h-9"
-                unoptimized
-              /> */}
-              <Image src="/logo.png" alt="Alekhya Studio" width={100} height={100} className="h-10 w-auto md:h-10" />
-              Alekhya<span className="text-terracotta">Studio</span>
+        <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,0.7fr))]">
+          <div>
+            <Link
+              href="/"
+              aria-label={`${site.displayName} home`}
+              className="flex items-center gap-2 font-display text-xl tracking-tight text-cream"
+            >
+              <Image
+                src="/logo.png"
+                alt=""
+                width={100}
+                height={100}
+                className="h-8 w-auto"
+              />
+              Alekhya Studio
             </Link>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-cream/65">
-              {site.mission} Based in {site.location}. Dance photography,
-              invitation & poster design, and portfolio websites for performing
-              artists.
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-cream/60">
+              {site.mission} Based in {site.location}.
             </p>
-            <div className="mt-5 space-y-1.5 text-sm text-cream/75">
+            <div className="mt-5 space-y-1.5 text-sm text-cream/70">
               <p>
                 <a
                   href={`mailto:${site.email}`}
@@ -69,53 +74,26 @@ export function Footer() {
 
           {footerLinks.map((group) => (
             <div key={group.title}>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-cream/50">
-                {group.title}
-              </p>
+              <p className="text-sm text-cream/45">{group.title}</p>
               <ul className="mt-4 space-y-2.5">
-                {group.links.map((link) => {
-                  const isInstagram = link.label === "Instagram";
-
-                  return (
-                    <li key={link.label}>
-                      {"external" in link && link.external ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={[
-                            "text-sm transition hover:text-cream",
-                            isInstagram
-                              ? "inline-flex items-center"
-                              : undefined,
-                          ]
-                            .filter(Boolean)
-                            .join(" ")}
-                          aria-label={isInstagram ? "Instagram" : undefined}
-                        >
-                          {isInstagram ? (
-                            <InstagramIcon className="h-5 w-5 fill-current" />
-                          ) : (
-                            link.label
-                          )}
-                        </a>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          className="text-sm transition hover:text-cream"
-                        >
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <NavSlideLink
+                      href={link.href}
+                      external={"external" in link && link.external}
+                      tone="light"
+                      className="text-sm text-cream/80"
+                    >
+                      {link.label}
+                    </NavSlideLink>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-cream/10 pt-6 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-cream/10 pt-6 text-xs text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.displayName}. All rights reserved.
           </p>

@@ -4,9 +4,9 @@ export const site = {
   tagline: "One eye. Every frame of your art.",
   positioning: "One eye. Three outputs.",
   mission:
-    "We see artists the way artists see their art — and we build everything around that: the photograph, the invitation, the poster, the portfolio.",
+    "We see artists the way artists see their art — and we build everything around that: the photograph, the film, the portfolio.",
   description:
-    "Alekhya Studio captures dance through photography, designs invitations & event posters, and builds portfolio websites for dancers, choreographers, and artists in Bangalore.",
+    "Alekhya Studio captures dance through photography and videography, and builds portfolio websites for dancers, choreographers, and artists in Bangalore.",
   email: "saishashiby@gmail.com",
   phone: "+91 9986563999",
   whatsapp: "https://wa.me/9986563999",
@@ -16,12 +16,13 @@ export const site = {
 } as const;
 
 export const heroContent = {
-  eyebrow: "Dance Photography · Videography · Invitation & Creatives · Artistic Portfolio Websites · Social Media",
-  headline: "",
-  subheadline:
-    "From designing your invitation to capturing your performance, building your portfolio or creating your website — everything comes together seamlessly, under one creative roof.",
-  primaryCta: { label: "Start Your Creative Journey →", href: "/contact" },
-  secondaryCta: { label: "Explore Our Work", href: "/work" },
+  eyebrow: "Dance Photography  ·  Bangalore",
+  headline: "We capture dance the way artists live it.",
+  subheadline: "Let's make your next performance last.",
+  lineOne: "We capture dance the way artists live it.",
+  lineTwo: "Let's make your next performance last.",
+  primaryCta: { label: "Book your event", href: "/contact" },
+  secondaryCta: { label: "See the work", href: "/work" },
 } as const;
 
 export const whyAlekhya = {
@@ -48,7 +49,7 @@ export const threeCrafts = {
   eyebrow: "Services",
   title: "One creative studio. Every piece your art deserves.",
   intro:
-    "Dance photography, videography, invitation design, social media creatives, and portfolio websites—all crafted by artists who understand the stage, not just the software.",
+    "Dance photography, videography, social media, and portfolio websites—all crafted by artists who understand the stage, not just the software.",
   closing:
     "Created by artists, for artists—because great art deserves people who already speak its language",
   cards: [
@@ -80,13 +81,6 @@ export const threeCrafts = {
         "Reels, posters, event promotions, and branded social media content that keeps your audience engaged before and after every performance.",
       cta: { label: "Explore Social Media", href: "/social-media" },
     },
-    {
-      title: "Invitation & Creatives",
-      tagline: "The first applause begins with great design.",
-      description:
-        "Elegant invitation designs, event posters, and creative branding for arangetrams, rangapraveshas, recitals, and cultural events.",
-      cta: { label: "View Design Work", href: "/invitations" },
-    },
   ],
 } as const;
 
@@ -95,11 +89,10 @@ export const serviceNavLinks = [
   { href: "/websites", label: "Portfolio Websites" },
   { href: "/videography", label: "Videography" },
   { href: "/social-media", label: "Social Media" },
-  { href: "/invitations", label: "Invitations & Creatives" },
 ] as const;
 
 export const navLinks = [
-  { href: "/work", label: "Our Work" },
+  { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -111,7 +104,6 @@ export const footerLinks = [
       { href: "/photography", label: "Dance Photography" },
       { href: "/websites", label: "Portfolio Websites" },
       { href: "/videography", label: "Videography" },
-      { href: "/invitations", label: "Invitations & Creatives" },
       { href: "/social-media", label: "Social Media" },
     ],
   },

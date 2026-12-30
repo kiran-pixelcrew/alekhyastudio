@@ -2,8 +2,7 @@ export type ServiceId =
   | "photography"
   | "videography"
   | "websites&portfolios"
-  | "social-media"
-  | "invitations&creatives";
+  | "social-media";
 
 export type Service = {
   id: ServiceId;
@@ -107,27 +106,6 @@ export const services: Service[] = [
     seoTitle: "Social Media for Dancers & Performing Artists",
     seoDescription:
       "Social media for dancers in Bangalore — Instagram branding, classical dance reels, arangetram promotion kits, and content systems for performing artists and dance academies.",
-  },
-  {
-    id: "invitations&creatives",
-    href: "/invitations",
-    title: "Invitation & Creatives",
-    shortTitle: "Design Studio",
-    eyebrow: "Design Studio",
-    tagline: "The first applause begins with great design.",
-    summary:
-      "Elegant invitation designs, event posters, and creative branding for arangetrams, rangapraveshas, recitals, and cultural events.",
-    description:
-      "Elegant invitation designs, event posters, and creative branding for arangetrams, rangapraveshas, recitals, and cultural events.",
-    cta: { label: "Design My Invitation", href: "/contact?service=invite" },
-    highlights: [
-      "Arangetram & Recital Invitations",
-      "Event & Show Posters",
-      "Programme Booklets / Digital Invites",
-    ],
-    seoTitle: "Arangetram Invitation Design & Dance Event Posters",
-    seoDescription:
-      "Arangetram invitation design, dance event poster design, Indian classical dance invitations, recital invitation designer, and cultural event poster design.",
   },
 ];
 

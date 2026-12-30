@@ -22,7 +22,7 @@ export function FadeIn({ children, className = "", delay = 0 }: FadeInProps) {
           observer.unobserve(node);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
     );
 
     observer.observe(node);
@@ -32,7 +32,7 @@ export function FadeIn({ children, className = "", delay = 0 }: FadeInProps) {
   return (
     <div
       ref={ref}
-      className={`fade-up ${className}`}
+      className={`reveal ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

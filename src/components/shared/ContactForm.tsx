@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState, type ReactNode } from "react";
-import { Button } from "./Button";
+import { Button } from "@/components/shared/Button";
 import {
   contactServices,
   type ContactService,
@@ -11,7 +11,7 @@ export type { ContactService };
 export { contactServices };
 
 const fieldClass =
-  "w-full rounded-sm border border-charcoal/15 bg-cream-soft px-4 py-3 text-charcoal outline-none transition focus:border-terracotta focus:ring-2 focus:ring-terracotta/20";
+  "w-full rounded-2xl border border-charcoal/15 bg-cream-soft px-4 py-3 text-charcoal outline-none transition focus:border-charcoal focus:ring-2 focus:ring-charcoal/10";
 
 type ContactFormProps = {
   defaultServices?: ContactService[];
@@ -87,9 +87,9 @@ export function ContactForm({ defaultServices = [] }: ContactFormProps) {
     return (
       <div
         role="status"
-        className="rounded-sm border border-teal/20 bg-cream-soft p-8 text-center"
+        className="rounded-3xl border border-charcoal/10 bg-cream-soft p-8 text-center"
       >
-        <p className="font-display text-2xl text-teal">Thank you</p>
+        <p className="font-display text-2xl text-charcoal">Thank you</p>
         <p className="mt-2 text-charcoal-muted">
           Your message is on its way — we&apos;ll respond within 1–2 business
           days. For faster replies, message us on WhatsApp.
@@ -103,7 +103,7 @@ export function ContactForm({ defaultServices = [] }: ContactFormProps) {
       {error ? (
         <p
           role="alert"
-          className="rounded-sm border border-terracotta/30 bg-terracotta/5 px-4 py-3 text-sm text-charcoal"
+          className="rounded-2xl border border-charcoal/20 bg-cream-soft px-4 py-3 text-sm text-charcoal"
         >
           {error}
         </p>
@@ -134,13 +134,13 @@ export function ContactForm({ defaultServices = [] }: ContactFormProps) {
 
       <fieldset>
         <legend className="mb-2 block text-sm font-medium text-charcoal">
-          What do you need? <span className="text-terracotta">*</span>
+          What do you need? <span className="text-charcoal">*</span>
         </legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {contactServices.map((service) => (
             <label
               key={service}
-              className="flex cursor-pointer items-center gap-3 rounded-sm border border-charcoal/15 bg-cream-soft px-4 py-3 text-sm text-charcoal transition has-[:checked]:border-terracotta has-[:checked]:bg-terracotta/5"
+              className="flex cursor-pointer items-center gap-3 rounded-2xl border border-charcoal/15 bg-cream-soft px-4 py-3 text-sm text-charcoal transition has-[:checked]:border-charcoal has-[:checked]:bg-cream-deep"
             >
               <input
                 type="checkbox"
@@ -148,7 +148,7 @@ export function ContactForm({ defaultServices = [] }: ContactFormProps) {
                 value={service}
                 checked={selectedServices.includes(service)}
                 onChange={() => toggleService(service)}
-                className="h-4 w-4 accent-terracotta"
+                className="h-4 w-4 accent-charcoal"
               />
               {service}
             </label>
@@ -160,6 +160,15 @@ export function ContactForm({ defaultServices = [] }: ContactFormProps) {
           </p>
         ) : null}
       </fieldset>
+
+      <Field label="Instagram handle" id="instagram">
+        <input
+          id="instagram"
+          name="instagram"
+          className={fieldClass}
+          placeholder="@yourhandle"
+        />
+      </Field>
 
       <Field label="Event date" id="event-date">
         <input
@@ -181,23 +190,8 @@ export function ContactForm({ defaultServices = [] }: ContactFormProps) {
         />
       </Field>
 
-      <Field label="Instagram handle" id="instagram">
-        <input
-          id="instagram"
-          name="instagram"
-          className={fieldClass}
-          placeholder="@yourhandle"
-        />
-      </Field>
-
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        className="w-full sm:w-auto"
-        disabled={submitting}
-      >
-        {submitting ? "Sending..." : "Send It Over"}
+      <Button type="submit" variant="primary" size="md" className="w-full cursor-pointer" disabled={submitting}>
+        {submitting ? "Sending..." : "Submit the form"}
       </Button>
     </form>
   );
@@ -218,7 +212,7 @@ function Field({
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-charcoal">
         {label}
-        {required ? <span className="text-terracotta"> *</span> : null}
+        {required ? <span className="text-charcoal"> *</span> : null}
       </label>
       {children}
     </div>

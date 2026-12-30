@@ -45,7 +45,7 @@ export default function SocialMediaPage() {
               {service.highlights.map((item) => (
                 <li
                   key={item}
-                  className="border border-charcoal/10 bg-cream-soft p-6"
+                  className="rounded-3xl bg-cream-soft p-6"
                 >
                   <h3 className="font-display text-xl text-charcoal">{item}</h3>
                 </li>
@@ -62,7 +62,7 @@ export default function SocialMediaPage() {
               {marketingOffers.map((offer) => (
                 <li
                   key={offer.title}
-                  className="border border-charcoal/10 bg-cream-soft p-6"
+                  className="rounded-3xl bg-cream-soft p-6"
                 >
                   <h3 className="font-display text-2xl text-charcoal">
                     {offer.title}
@@ -76,11 +76,7 @@ export default function SocialMediaPage() {
           </FadeIn>
 
           <FadeIn>
-            <SectionHeading
-              eyebrow="Process"
-              title="From audit to a living content system"
-            />
-            <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {marketingProcess.map((step, index) => (
                 <li key={step} className="list-none">
                   <p className="font-display text-3xl text-terracotta">

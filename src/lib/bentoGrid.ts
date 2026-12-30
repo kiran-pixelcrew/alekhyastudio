@@ -67,31 +67,6 @@ function getPhotographyBentoClass(_index: number, aspect: BentoAspect) {
   return "bento-span-tall";
 }
 
-/**
- * Strict aspect tiles for invitations/creatives admin layout choice.
- * Portrait → tall column; landscape banners → full width so wide invites aren't cropped.
- */
-export function getCreativeBentoClass(aspect: BentoAspect = "portrait") {
-  if (aspect === "landscape") {
-    return "bento-span-full";
-  }
-  return "bento-span-tall";
-}
-
-/** CSS aspect-ratio for invitation/creative frames (avoids object-cover cropping). */
-export function getCreativeFrameStyle(item: {
-  width?: number;
-  height?: number;
-  aspect?: BentoAspect;
-}): { aspectRatio: string } {
-  if (item.width && item.height && item.width > 0 && item.height > 0) {
-    return { aspectRatio: `${item.width} / ${item.height}` };
-  }
-  if (item.aspect === "landscape") return { aspectRatio: "16 / 9" };
-  if (item.aspect === "square") return { aspectRatio: "1" };
-  return { aspectRatio: "3 / 4" };
-}
-
 const featuredLayouts: Record<number, string[]> = {
   4: [
     "bento-span-featured",
@@ -115,6 +90,40 @@ const featuredLayouts: Record<number, string[]> = {
     "bento-span-tall",
   ],
 };
+
+export type PhotoSectionKind = "trio" | "split";
+
+export type PhotoSection<T> = {
+  kind: PhotoSectionKind;
+  items: T[];
+  startIndex: number;
+};
+
+/**
+ * Photography gallery repeats two layouts only:
+ * 1. three equal portraits
+ * 2. tall portrait, two stacked frames, tall portrait
+ */
+export function getPhotoSectionKind(sectionIndex: number): PhotoSectionKind {
+  return sectionIndex % 2 === 0 ? "trio" : "split";
+}
+
+export function groupPhotoSections<T>(items: T[]): PhotoSection<T>[] {
+  const sections: PhotoSection<T>[] = [];
+  let index = 0;
+  let sectionIndex = 0;
+
+  while (index < items.length) {
+    const kind = getPhotoSectionKind(sectionIndex);
+    const size = kind === "trio" ? 3 : 4;
+    const slice = items.slice(index, index + size);
+    sections.push({ kind, items: slice, startIndex: index });
+    index += slice.length;
+    sectionIndex += 1;
+  }
+
+  return sections;
+}
 
 export function getFeaturedBentoClass(
   index: number,

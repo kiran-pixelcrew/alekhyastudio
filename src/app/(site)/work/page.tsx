@@ -6,27 +6,22 @@ import { CTABanner } from "@/components/shared/CTABanner";
 import { site } from "@/data/site";
 import { workItems, type WorkItem } from "@/data/work";
 import { withBustedSrc } from "@/lib/publicAsset";
-import {
-  getSelectedCreatives,
-  getSelectedInvitations,
-  getSelectedWorkImages,
-} from "@/lib/gallery";
+import { getSelectedWorkImages } from "@/lib/gallery";
+import { getSelectedVideos } from "@/lib/videos";
 
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "Portfolio of dance photography, invitation design, and portfolio websites by Alekhya Studio — one artistic eye, three outputs.",
+    "Portfolio of dance photography, videography, and portfolio websites by Alekhya Studio — one artistic eye, three outputs.",
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function WorkPage() {
-  const [selectedWork, selectedInvitations, selectedCreatives] =
-    await Promise.all([
-      getSelectedWorkImages(),
-      getSelectedInvitations(),
-      getSelectedCreatives(),
-    ]);
+  const [selectedWork, videos] = await Promise.all([
+    getSelectedWorkImages(),
+    getSelectedVideos(),
+  ]);
 
   const staticItems = withBustedSrc(workItems);
   let items: WorkItem[] = staticItems;
@@ -44,58 +39,24 @@ export default async function WorkPage() {
     items = [...photoItems, ...nonPhoto];
   }
 
-  const dbInviteCreatives: WorkItem[] = [
-    ...selectedInvitations.map((image) => ({
-      id: image.id,
-      title: image.alt,
-      category: "invitations&creatives" as const,
-      alt: image.alt,
-      src: image.src,
-      aspect: image.aspect,
-      width: image.width,
-      height: image.height,
-    })),
-    ...selectedCreatives.map((image) => ({
-      id: image.id,
-      title: image.alt,
-      category: "invitations&creatives" as const,
-      alt: image.alt,
-      src: image.src,
-      aspect: image.aspect,
-      width: image.width,
-      height: image.height,
-    })),
-  ];
-
-  // Keep existing static samples and add admin uploads in front.
-  if (dbInviteCreatives.length > 0) {
-    const staticInviteCreatives = items.filter(
-      (item) => item.category === "invitations&creatives",
-    );
-    const otherItems = items.filter(
-      (item) => item.category !== "invitations&creatives",
-    );
-    items = [...otherItems, ...dbInviteCreatives, ...staticInviteCreatives];
-  }
-
   return (
     <>
       <PageHero
         eyebrow="Portfolio"
         title="Our Work"
-        description="Photography, invitations, posters, and portfolio websites — filterable across all three crafts."
+        description="Photography, videography, and portfolio websites — shown as a living archive of the studio."
       />
       <section className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
           <Suspense fallback={<p className="text-charcoal-muted">Loading work…</p>}>
-            <WorkGallery items={items} />
+            <WorkGallery items={items} videos={videos} />
           </Suspense>
         </div>
       </section>
       <CTABanner
         title="Have a show coming up? A portfolio that needs to catch up to your talent?"
         description="Let's talk."
-        primary={{ href: "/contact", label: "Start a Project" }}
+        primary={{ href: "/contact", label: "Book your event" }}
         secondary={{ href: site.whatsapp, label: "WhatsApp Us", external: true }}
       />
     </>

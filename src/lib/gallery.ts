@@ -1,8 +1,16 @@
 import { unstable_noStore as noStore } from "next/cache";
+import { about } from "@/data/about";
 import type { HeroSlide } from "@/data/hero";
 import { getHeroSlides as getStaticHeroSlides } from "@/data/hero";
 import type { BentoAspect } from "@/lib/bentoGrid";
 import { heroScreenForImage } from "@/lib/gallery-folders";
+
+export type AboutIntroImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
 
 export type GalleryMediaItem = {
   id: string;
@@ -77,6 +85,41 @@ export async function getSelectedHeroSlides(): Promise<HeroSlide[]> {
   }
 }
 
+export async function getSelectedAboutImage(): Promise<AboutIntroImage> {
+  noStore();
+
+  try {
+    if (!process.env.MONGODB_URI) {
+      return about.introImage;
+    }
+
+    const { connectDb } = await import("@/lib/db");
+    const { GalleryImage } = await import("@/models/GalleryImage");
+    await connectDb();
+
+    const image = await GalleryImage.findOne({
+      folder: "about",
+      selected: true,
+    })
+      .sort({ sortOrder: 1, createdAt: -1 })
+      .lean();
+
+    if (!image) {
+      return about.introImage;
+    }
+
+    return {
+      src: image.secureUrl,
+      alt: image.alt || about.introImage.alt,
+      width: image.width || about.introImage.width,
+      height: image.height || about.introImage.height,
+    };
+  } catch (error) {
+    console.error("Failed to load about image from database:", error);
+    return about.introImage;
+  }
+}
+
 export async function getSelectedWorkImages() {
   noStore();
 
@@ -113,72 +156,3 @@ export async function getSelectedWorkImages() {
   }
 }
 
-export async function getSelectedCreatives(): Promise<GalleryMediaItem[]> {
-  noStore();
-
-  try {
-    if (!process.env.MONGODB_URI) return [];
-
-    const { connectDb } = await import("@/lib/db");
-    const { GalleryImage } = await import("@/models/GalleryImage");
-    await connectDb();
-
-    const images = await GalleryImage.find({
-      folder: "creatives",
-      selected: true,
-    })
-      .sort({ sortOrder: 1, createdAt: -1 })
-      .lean();
-
-    return images.map((image, index) => ({
-      id: String(image._id),
-      src: image.secureUrl,
-      alt: image.alt || `Creative ${index + 1}`,
-      aspect: resolveDisplayAspect(
-        image.displayAspect,
-        image.width,
-        image.height,
-      ),
-      width: image.width,
-      height: image.height,
-    }));
-  } catch (error) {
-    console.error("Failed to load creatives from database:", error);
-    return [];
-  }
-}
-
-export async function getSelectedInvitations(): Promise<GalleryMediaItem[]> {
-  noStore();
-
-  try {
-    if (!process.env.MONGODB_URI) return [];
-
-    const { connectDb } = await import("@/lib/db");
-    const { GalleryImage } = await import("@/models/GalleryImage");
-    await connectDb();
-
-    const images = await GalleryImage.find({
-      folder: "invitations",
-      selected: true,
-    })
-      .sort({ sortOrder: 1, createdAt: -1 })
-      .lean();
-
-    return images.map((image, index) => ({
-      id: String(image._id),
-      src: image.secureUrl,
-      alt: image.alt || `Invitation ${index + 1}`,
-      aspect: resolveDisplayAspect(
-        image.displayAspect,
-        image.width,
-        image.height,
-      ),
-      width: image.width,
-      height: image.height,
-    }));
-  } catch (error) {
-    console.error("Failed to load invitations from database:", error);
-    return [];
-  }
-}

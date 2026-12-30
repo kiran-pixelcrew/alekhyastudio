@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import type { WorkItem } from "@/data/work";
 import { ImageWatermark } from "@/components/shared/ImageWatermark";
 
@@ -45,13 +46,13 @@ export function GalleryLightbox({
     };
   }, [index, items.length, onChange, onClose]);
 
-  if (!item) return null;
+  if (!item || typeof document === "undefined") return null;
 
   const hasMultiple = items.length > 1;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-charcoal/90 p-4 md:p-8"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-charcoal p-4 md:p-8"
       role="dialog"
       aria-modal="true"
       aria-label={item.alt || item.title}
@@ -59,7 +60,7 @@ export function GalleryLightbox({
     >
       <button
         type="button"
-        className="absolute right-4 top-4 z-10 rounded-sm bg-cream/10 px-3 py-2 text-sm text-cream-soft transition hover:bg-cream/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream md:right-8 md:top-8"
+        className="absolute right-4 top-4 z-10 rounded-full bg-cream/10 px-3 py-2 text-sm text-cream transition hover:bg-cream/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream md:right-8 md:top-8"
         onClick={onClose}
         aria-label="Close gallery"
       >
@@ -104,11 +105,15 @@ export function GalleryLightbox({
           fill
           sizes="100vw"
           className="object-contain"
-          unoptimized={item.src.startsWith("/images/")}
+          unoptimized={
+            item.src.startsWith("/images/") ||
+            item.src.includes("res.cloudinary.com")
+          }
           priority
         />
         <ImageWatermark className="bottom-4 right-4 md:bottom-6 md:right-6 opacity-70" />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

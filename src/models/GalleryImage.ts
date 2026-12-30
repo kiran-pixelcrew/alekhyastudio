@@ -1,5 +1,5 @@
 import { Schema, models, model, type InferSchemaType } from "mongoose";
-import { GALLERY_FOLDERS } from "@/lib/gallery-folders";
+import { GALLERY_FOLDER_ENUM } from "@/lib/gallery-folders";
 
 const GalleryImageSchema = new Schema(
   {
@@ -8,7 +8,7 @@ const GalleryImageSchema = new Schema(
     secureUrl: { type: String, required: true },
     folder: {
       type: String,
-      enum: GALLERY_FOLDERS,
+      enum: GALLERY_FOLDER_ENUM,
       default: "general",
     },
     alt: { type: String, trim: true, default: "" },
@@ -53,9 +53,14 @@ export type GalleryImageDocument = InferSchemaType<
 
 // Hot reload can keep a stale compiled model without new paths — rebuild if needed.
 const existing = models.GalleryImage;
+const folderEnum = existing?.schema.path("folder") as
+  | { enumValues?: string[] }
+  | undefined;
 if (
   existing &&
-  (!existing.schema.path("displayAspect") || !existing.schema.path("heroTarget"))
+  (!existing.schema.path("displayAspect") ||
+    !existing.schema.path("heroTarget") ||
+    !folderEnum?.enumValues?.includes("about"))
 ) {
   delete models.GalleryImage;
 }

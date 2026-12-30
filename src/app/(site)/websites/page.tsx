@@ -45,7 +45,7 @@ export default function WebsitesPage() {
               {service.highlights.map((item) => (
                 <li
                   key={item}
-                  className="border border-charcoal/10 bg-cream-soft p-6"
+                  className="rounded-3xl bg-cream-soft p-6"
                 >
                   <p className="text-charcoal-muted">{item}</p>
                 </li>

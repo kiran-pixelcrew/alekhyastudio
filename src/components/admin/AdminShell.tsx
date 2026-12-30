@@ -15,7 +15,7 @@ const navSegments = [
   { segment: "payments", label: "Payments" },
   { segment: "emails", label: "Emails" },
   { segment: "images", label: "Images" },
-  { segment: "videos", label: "Videos" },
+  { segment: "videos", label: "Videography" },
 ] as const;
 
 export function AdminShell({

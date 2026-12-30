@@ -20,8 +20,8 @@ export default function ServicesPage() {
         title={threeCrafts.title}
         description={threeCrafts.intro}
       >
-        <Button href="/contact" variant="primary" size="lg">
-          Start a Project
+        <Button href="/contact" variant="primary" size="lg" arrow>
+          Book your event
         </Button>
       </PageHero>
 
@@ -86,8 +86,8 @@ export default function ServicesPage() {
 
       <CTABanner
         title="Not sure where to begin?"
-        description="Many clients need photography and invitations together — tell us about your show and we'll map the right path."
-        primary={{ href: "/contact", label: "Start a Project" }}
+        description="Many clients need photography and videography together — tell us about your show and we'll map the right path."
+        primary={{ href: "/contact", label: "Book your event" }}
         secondary={{ href: site.whatsapp, label: "WhatsApp Us", external: true }}
       />
     </>

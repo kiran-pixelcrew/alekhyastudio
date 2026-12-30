@@ -231,10 +231,10 @@ export default function AdminVideosPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="font-display text-4xl text-charcoal">Videos</h1>
+        <h1 className="font-display text-4xl text-charcoal">Videography</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal-muted md:text-base">
-          Upload performance films and reels to Cloudinary. Selected videos
-          appear on the public Videography page.
+          Upload performance films and reels to Cloudinary. Selected films
+          appear on the Videography page and in Our Work.
         </p>
       </header>
 
@@ -242,7 +242,7 @@ export default function AdminVideosPage() {
         onSubmit={onUpload}
         className="space-y-5 rounded-xl border border-charcoal/10 bg-cream-soft/80 p-5 md:p-6"
       >
-        <h2 className="font-display text-2xl text-charcoal">Upload video</h2>
+        <h2 className="font-display text-2xl text-charcoal">Upload film</h2>
 
         <label className="block text-sm">
           <span className="text-charcoal-muted">Video file</span>

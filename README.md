@@ -1,6 +1,6 @@
 # Alekhya Studio
 
-Premium creative studio website for India's classical performing arts community — dance photography, Rangapravesha/Arangetram invitations, branding, websites, marketing, and creative design.
+Premium creative studio website for India's classical performing arts community — dance photography, videography, portfolio websites, and social media.
 
 ## Stack
 
@@ -23,10 +23,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - `/` — gallery homepage
 - `/work` — unified portfolio
-- `/photography` — dance photography & videography
-- `/invitations` — Rangapravesha / Arangetram invitations
+- `/photography` — dance photography
+- `/videography` — performance films
+- `/websites` — portfolio websites
+- `/social-media` — social media
 - `/services` — services overview
-- `/branding` · `/websites` · `/marketing` · `/creative`
 - `/about` · `/contact`
 
 Update contact links in `src/data/site.ts`.

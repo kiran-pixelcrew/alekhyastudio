@@ -4,6 +4,7 @@ import { Booking } from "@/models/Booking";
 import { Payment } from "@/models/Payment";
 import { EmailLog } from "@/models/EmailLog";
 import { GalleryImage } from "@/models/GalleryImage";
+import { GALLERY_FOLDERS } from "@/lib/gallery-folders";
 
 export async function GET() {
   const { error } = await requireAdmin();
@@ -34,8 +35,11 @@ export async function GET() {
     ]),
     EmailLog.countDocuments(),
     EmailLog.countDocuments({ status: "failed" }),
-    GalleryImage.countDocuments(),
-    GalleryImage.countDocuments({ selected: true }),
+    GalleryImage.countDocuments({ folder: { $in: [...GALLERY_FOLDERS] } }),
+    GalleryImage.countDocuments({
+      folder: { $in: [...GALLERY_FOLDERS] },
+      selected: true,
+    }),
     Booking.find().sort({ createdAt: -1 }).limit(5).lean(),
     EmailLog.find().sort({ createdAt: -1 }).limit(5).lean(),
   ]);

@@ -11,7 +11,9 @@ export async function GET(request: Request) {
   const folder = searchParams.get("folder");
   const selected = searchParams.get("selected");
 
-  const filter: Record<string, unknown> = {};
+  const filter: Record<string, unknown> = {
+    folder: { $in: [...GALLERY_FOLDERS] },
+  };
   if (folder && (GALLERY_FOLDERS as readonly string[]).includes(folder)) {
     filter.folder = folder;
   }
@@ -19,7 +21,7 @@ export async function GET(request: Request) {
   if (selected === "false") filter.selected = false;
 
   const images = await GalleryImage.find(filter)
-    .sort({ selected: -1, sortOrder: 1, createdAt: -1 })
+    .sort({ folder: 1, sortOrder: 1, createdAt: 1 })
     .lean();
 
   return NextResponse.json({ images });
@@ -75,6 +77,9 @@ export async function PATCH(request: Request) {
     updates.mobilePosition = data.mobilePosition.trim();
   }
 
+  const current = await GalleryImage.findById(id).lean();
+  if (!current) return jsonError("Image not found.", 404);
+
   const image = await GalleryImage.findByIdAndUpdate(
     id,
     { $set: updates },
@@ -82,6 +87,14 @@ export async function PATCH(request: Request) {
   ).lean();
 
   if (!image) return jsonError("Image not found.", 404);
+
+  if (updates.selected === true && image.folder === "about") {
+    await GalleryImage.updateMany(
+      { folder: "about", _id: { $ne: image._id } },
+      { $set: { selected: false } },
+    );
+  }
+
   return NextResponse.json({ image });
 }
 

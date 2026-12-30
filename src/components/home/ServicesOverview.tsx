@@ -1,49 +1,74 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { threeCrafts } from "@/data/site";
 
 export function ServicesOverview() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
   return (
     <section className="px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         <FadeIn>
-          <SectionHeading
-            eyebrow={threeCrafts.eyebrow}
-            title={threeCrafts.title}
-            description={threeCrafts.intro}
-          />
+          <p className="text-sm text-charcoal-muted">{threeCrafts.eyebrow}</p>
         </FadeIn>
 
-        <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {threeCrafts.cards.map((card, i) => (
-            <FadeIn key={card.title} delay={i * 60}>
-              <li className="flex h-full flex-col border border-charcoal/10 bg-cream-soft p-8">
-                <h3 className="font-display text-2xl text-charcoal md:text-3xl">
-                  {card.title}
-                </h3>
-                <p className="mt-3 font-display text-lg text-terracotta">
-                  {card.tagline}
-                </p>
-                <p className="mt-4 flex-1 text-charcoal-muted leading-relaxed">
-                  {card.description}
-                </p>
-                <Link
-                  href={card.cta.href}
-                  className="mt-6 text-sm font-medium text-teal underline-offset-4 transition hover:text-terracotta hover:underline"
-                >
-                  {card.cta.label} →
-                </Link>
+        <ul className="mt-8 divide-y divide-charcoal/10 border-y border-charcoal/10">
+          {threeCrafts.cards.map((card, index) => {
+            const open = openIndex === index;
+            return (
+              <li key={card.title}>
+                <FadeIn delay={index * 60}>
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left md:py-7"
+                    aria-expanded={open}
+                    onClick={() =>
+                      setOpenIndex((current) =>
+                        current === index ? null : index,
+                      )
+                    }
+                  >
+                    <span className="font-display text-2xl tracking-tight text-charcoal md:text-4xl">
+                      {card.title}
+                    </span>
+                    <span
+                      aria-hidden
+                      className={[
+                        "text-2xl leading-none text-charcoal transition-transform duration-300",
+                        open ? "rotate-45" : "",
+                      ].join(" ")}
+                    >
+                      +
+                    </span>
+                  </button>
+                  <div
+                    className={["accordion-panel", open ? "is-open" : ""].join(
+                      " ",
+                    )}
+                  >
+                    <div>
+                      <div className="pb-8 md:max-w-2xl">
+                        <p className="text-lg text-charcoal">{card.tagline}</p>
+                        <p className="mt-3 text-charcoal-muted leading-relaxed">
+                          {card.description}
+                        </p>
+                        <Link
+                          href={card.cta.href}
+                          className="mt-5 inline-flex text-sm font-medium text-charcoal underline-offset-4 hover:underline"
+                        >
+                          {card.cta.label} ↗
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </FadeIn>
               </li>
-            </FadeIn>
-          ))}
+            );
+          })}
         </ul>
-
-        <FadeIn>
-          <p className="mx-auto mt-16 max-w-3xl border-t border-charcoal/10 pt-10 text-center font-display text-xl leading-relaxed text-charcoal-muted md:text-2xl">
-            {threeCrafts.closing}
-          </p>
-        </FadeIn>
       </div>
     </section>
   );

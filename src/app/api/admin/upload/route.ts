@@ -75,6 +75,13 @@ export async function POST(request: Request) {
       sortOrder: (maxOrder?.sortOrder ?? 0) + 1,
     });
 
+    if (folder === "about" && selected) {
+      await GalleryImage.updateMany(
+        { folder: "about", _id: { $ne: image._id } },
+        { $set: { selected: false } },
+      );
+    }
+
     return NextResponse.json({ image }, { status: 201 });
   } catch (uploadError) {
     console.error("Upload failed:", uploadError);
