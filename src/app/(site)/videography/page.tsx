@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/shared/PageHero";
 import { Button } from "@/components/shared/Button";
-import { CTABanner } from "@/components/shared/CTABanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { FeaturedFilms } from "@/components/videography/FeaturedFilms";
@@ -31,7 +30,7 @@ export default async function VideographyPage() {
           <Button href={service.cta.href} variant="primary" size="lg">
             {service.cta.label}
           </Button>
-          <Button href="/work?category=videography" variant="secondary" size="lg">
+          <Button href="/?category=videography#work" variant="secondary" size="lg">
             See Our Work
           </Button>
         </div>
@@ -81,7 +80,7 @@ export default async function VideographyPage() {
             around your art form — not generic event videography. Browse related
             work in{" "}
             <a
-              href="/work?category=videography"
+              href="/?category=videography#work"
               className="font-medium text-button underline-offset-4 hover:underline"
             >
               Our Work
@@ -95,13 +94,6 @@ export default async function VideographyPage() {
           </div>
         </FadeIn>
       </section>
-
-      <CTABanner
-        title="Want your next show on film?"
-        description="Tell us the date, venue, and art form — we'll recommend a coverage plan that fits the evening."
-        primary={{ href: "/contact?service=video", label: "Book Videography" }}
-        secondary={{ href: "/photography", label: "Add photography" }}
-      />
     </>
   );
 }

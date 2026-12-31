@@ -31,7 +31,7 @@ export const services: Service[] = [
       "Dance photography that captures expression, movement, emotion, and every moment worth reliving—from rehearsals to standing ovations.",
     description:
       "Dance photography that captures expression, movement, emotion, and every moment worth reliving—from rehearsals to standing ovations.",
-    cta: { label: "Book a Shoot", href: "/contact?service=photo" },
+    cta: { label: "Book a Shoot", href: "https://wa.me/9986563999" },
     highlights: [
       "Stage Performances",
       "Artist Portraits",
@@ -52,7 +52,7 @@ export const services: Service[] = [
       "Cinematic dance videography, performance films, highlight reels, and event coverage that keep your art moving long after the curtain falls.",
     description:
       "Cinematic dance videography, performance films, highlight reels, and event coverage that keep your art moving long after the curtain falls.",
-    cta: { label: "Book Videography", href: "/contact?service=video" },
+    cta: { label: "Book Videography", href: "https://wa.me/9986563999" },
     highlights: [
       "Performance & Recital Films",
       "Highlight Reels & Show Trailers",
@@ -74,7 +74,7 @@ export const services: Service[] = [
       "Beautiful portfolio websites for dancers, choreographers, teachers, and artists—designed to showcase your journey and help people discover your work.",
     description:
       "Beautiful portfolio websites for dancers, choreographers, teachers, and artists—designed to showcase your journey and help people discover your work.",
-    cta: { label: "Build My Portfolio", href: "/contact?service=web" },
+    cta: { label: "Build My Portfolio", href: "https://wa.me/9986563999" },
     highlights: [
       "Custom design reflecting your artistic identity",
       "Performance reels, photo galleries, bio, and press",
@@ -96,7 +96,7 @@ export const services: Service[] = [
       "Reels, posters, event promotions, and branded social media content that keeps your audience engaged before and after every performance.",
     description:
       "Reels, posters, event promotions, and branded social media content that keeps your audience engaged before and after every performance.",
-    cta: { label: "Plan My Content", href: "/contact?service=social" },
+    cta: { label: "Plan My Content", href: "https://wa.me/9986563999" },
     highlights: [
       "Instagram Branding & Grid Direction",
       "Reels, Stills & Caption Systems",

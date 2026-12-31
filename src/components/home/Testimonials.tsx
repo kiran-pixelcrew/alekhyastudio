@@ -6,7 +6,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-[linear-gradient(160deg,#ebe0d0_0%,#f5ede1_45%,#e8d9c4_100%)] px-5 py-20 md:px-8 md:py-28"
+      className="relative overflow-hidden bg-[linear-gradient(160deg,#ebe0d0_0%,#f5ede1_45%,#e8d9c4_100%)] px-5 py-16 md:px-8 md:py-24"
     >
       <div className="relative mx-auto max-w-7xl">
         <FadeIn>

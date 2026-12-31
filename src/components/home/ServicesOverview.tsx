@@ -9,7 +9,7 @@ export function ServicesOverview() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="px-5 py-20 md:px-8 md:py-28">
+    <section className="px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-7xl">
         <FadeIn>
           <p className="text-sm text-charcoal-muted">{threeCrafts.eyebrow}</p>

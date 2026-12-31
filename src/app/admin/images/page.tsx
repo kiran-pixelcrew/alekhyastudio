@@ -64,10 +64,6 @@ function readImageSize(file: File): Promise<ImageSize> {
   });
 }
 
-function heroScreenFromSize(size: ImageSize): "desktop" | "mobile" {
-  return size.height > size.width ? "mobile" : "desktop";
-}
-
 function HeroSizeGuide({
   active,
   fileSize,
@@ -135,6 +131,8 @@ export default function AdminImagesPage() {
   const [folder, setFolder] = useState<GalleryFolder | "">("");
   const [file, setFile] = useState<File | null>(null);
   const [fileSize, setFileSize] = useState<ImageSize | null>(null);
+  const [mobileFile, setMobileFile] = useState<File | null>(null);
+  const [mobileFileSize, setMobileFileSize] = useState<ImageSize | null>(null);
   const [uploadFolder, setUploadFolder] = useState<GalleryFolder>("work");
   const [alt, setAlt] = useState("");
   const [uploadHeroTarget, setUploadHeroTarget] = useState<HeroTarget>("desktop");
@@ -151,6 +149,7 @@ export default function AdminImagesPage() {
   const [previewVersion, setPreviewVersion] = useState(0);
   const refreshPreview = () => setPreviewVersion((current) => current + 1);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const mobileFileInputRef = useRef<HTMLInputElement>(null);
 
   const fieldClass =
     "mt-1 h-11 w-full rounded-lg border border-charcoal/15 bg-cream px-3 text-sm text-charcoal outline-none focus:border-charcoal/35";
@@ -180,46 +179,74 @@ export default function AdminImagesPage() {
     void load();
   }, [load]);
 
+  async function uploadPhoto(nextFile: File, heroTarget: HeroTarget) {
+    const body = new FormData();
+    body.append("file", nextFile);
+    body.append("folder", uploadFolder);
+    body.append("alt", alt);
+    body.append("selected", "true");
+    body.append("displayAspect", "auto");
+    body.append("heroTarget", heroTarget);
+
+    const res = await fetch("/api/admin/upload", {
+      method: "POST",
+      body,
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || "Upload failed.");
+    }
+  }
+
   async function onUpload(event: FormEvent) {
     event.preventDefault();
-    if (!file) {
-      toast("Choose a photo to upload.", "error");
+    const hasDesktopFile = Boolean(file);
+    const hasMobileFile = uploadFolder === "hero" && Boolean(mobileFile);
+    if (!hasDesktopFile && !hasMobileFile) {
+      toast(
+        uploadFolder === "hero"
+          ? "Choose a desktop or mobile hero photo to upload."
+          : "Choose a photo to upload.",
+        "error",
+      );
       return;
     }
 
     setUploading(true);
 
     try {
-      const body = new FormData();
-      body.append("file", file);
-      body.append("folder", uploadFolder);
-      body.append("alt", alt);
-      body.append("selected", "true");
-      body.append("displayAspect", "auto");
-      body.append("heroTarget", uploadHeroTarget);
-
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body,
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        toast(data.error || "Upload failed.", "error");
-        return;
+      if (file) {
+        await uploadPhoto(
+          file,
+          uploadFolder === "hero" ? "desktop" : uploadHeroTarget,
+        );
+      }
+      if (uploadFolder === "hero" && mobileFile) {
+        await uploadPhoto(mobileFile, "mobile");
       }
 
       setFile(null);
       setFileSize(null);
+      setMobileFile(null);
+      setMobileFileSize(null);
       setAlt("");
       setUploadHeroTarget("desktop");
       if (fileInputRef.current) fileInputRef.current.value = "";
-      toast("Photo uploaded and shown on the site.", "success");
+      if (mobileFileInputRef.current) mobileFileInputRef.current.value = "";
+      toast(
+        file && mobileFile
+          ? "Desktop and mobile hero photos uploaded."
+          : "Photo uploaded and shown on the site.",
+        "success",
+      );
       refreshPreview();
       setLoading(true);
       setFolder(uploadFolder);
       if (folder === uploadFolder) {
         await load();
       }
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "Upload failed.", "error");
     } finally {
       setUploading(false);
     }
@@ -309,10 +336,22 @@ export default function AdminImagesPage() {
       const size = await readImageSize(nextFile);
       setFileSize(size);
       if (uploadFolder === "hero") {
-        setUploadHeroTarget(heroScreenFromSize(size));
+        setUploadHeroTarget("desktop");
       }
     } catch {
       setFileSize(null);
+    }
+  }
+
+  async function onMobileFileChange(nextFile: File | null) {
+    setMobileFile(nextFile);
+    setMobileFileSize(null);
+    if (!nextFile) return;
+
+    try {
+      setMobileFileSize(await readImageSize(nextFile));
+    } catch {
+      setMobileFileSize(null);
     }
   }
 
@@ -499,8 +538,14 @@ export default function AdminImagesPage() {
               onChange={(e) => {
                 const nextFolder = e.target.value as GalleryFolder;
                 setUploadFolder(nextFolder);
-                if (nextFolder === "hero" && fileSize) {
-                  setUploadHeroTarget(heroScreenFromSize(fileSize));
+                if (nextFolder === "hero") {
+                  setUploadHeroTarget("desktop");
+                } else {
+                  setMobileFile(null);
+                  setMobileFileSize(null);
+                  if (mobileFileInputRef.current) {
+                    mobileFileInputRef.current.value = "";
+                  }
                 }
               }}
               className={fieldClass}
@@ -524,7 +569,9 @@ export default function AdminImagesPage() {
         </div>
 
         <label className="block text-sm">
-          <span className="text-charcoal-muted">Photo</span>
+          <span className="text-charcoal-muted">
+            {uploadFolder === "hero" ? "Desktop hero photo" : "Photo"}
+          </span>
           <input
             ref={fileInputRef}
             type="file"
@@ -549,30 +596,29 @@ export default function AdminImagesPage() {
         </label>
 
         {uploadFolder === "hero" ? (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <HeroSizeGuide
-              active={
-                uploadHeroTarget === "mobile" || uploadHeroTarget === "desktop"
-                  ? uploadHeroTarget
-                  : "desktop"
-              }
+              active={file ? "desktop" : mobileFile ? "mobile" : undefined}
               fileSize={fileSize}
             />
-            <label className="block text-sm sm:max-w-xs">
-              <span className="text-charcoal-muted">Hero screen</span>
-              <select
-                value={uploadHeroTarget}
+            <label className="block text-sm">
+              <span className="text-charcoal-muted">Mobile hero photo</span>
+              <input
+                ref={mobileFileInputRef}
+                type="file"
+                accept="image/*"
                 onChange={(e) =>
-                  setUploadHeroTarget(e.target.value as HeroTarget)
+                  void onMobileFileChange(e.target.files?.[0] ?? null)
                 }
-                className={fieldClass}
-              >
-                {HERO_TARGET_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
+                className="mt-1 block w-full rounded-lg border border-charcoal/15 bg-cream px-3 py-2.5 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-charcoal file:px-3 file:py-1.5 file:text-xs file:font-medium file:uppercase file:tracking-[0.12em] file:text-cream"
+              />
+              <span className="mt-1 block text-xs leading-relaxed text-charcoal-muted">
+                Shown only on screens under 768px. Recommended{" "}
+                {HERO_SIZES.mobile.label} ({HERO_SIZES.mobile.ratio}).
+                {mobileFileSize
+                  ? ` Selected file is ${formatSize(mobileFileSize)}.`
+                  : ""}
+              </span>
             </label>
           </div>
         ) : null}
@@ -681,6 +727,9 @@ export default function AdminImagesPage() {
                           />
                           <span className="absolute left-3 top-3 rounded-md bg-charcoal px-2 py-1 text-xs font-medium text-cream">
                             {index + 1}
+                            {image.folder === "hero"
+                              ? ` · ${heroScreenForImage(image) === "mobile" ? "Mobile" : "Desktop"}`
+                              : ""}
                           </span>
                           <span
                             className={`absolute right-3 top-3 rounded-md px-2 py-1 text-xs leading-none ${

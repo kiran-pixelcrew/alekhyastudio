@@ -53,7 +53,7 @@ export function WorkGallery({ items, videos }: WorkGalleryProps) {
   return (
     <div>
       <div
-        className="mb-10 flex gap-2 overflow-x-auto pb-2"
+        className="mb-10 flex gap-1.5 overflow-x-visible pb-2 md:gap-2 md:overflow-x-auto"
         role="tablist"
         aria-label="Filter work by category"
       >
@@ -66,7 +66,7 @@ export function WorkGallery({ items, videos }: WorkGalleryProps) {
               role="tab"
               aria-selected={selected}
               className={[
-                "shrink-0 rounded-full px-4 py-2 text-sm tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal",
+                "shrink-0 rounded-full px-2 py-1.5 text-[0.68rem] tracking-normal transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal md:px-4 md:py-2 md:text-sm md:tracking-wide",
                 selected
                   ? "bg-button text-cream"
                   : "bg-cream-deep text-charcoal-muted hover:text-charcoal",

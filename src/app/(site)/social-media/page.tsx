@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/shared/PageHero";
 import { Button } from "@/components/shared/Button";
-import { CTABanner } from "@/components/shared/CTABanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getService } from "@/data/services";
@@ -27,7 +26,7 @@ export default function SocialMediaPage() {
           <Button href={service.cta.href} variant="primary" size="lg">
             {service.cta.label}
           </Button>
-          <Button href="/work" variant="secondary" size="lg">
+          <Button href="/#work" variant="secondary" size="lg">
             See Our Work
           </Button>
         </div>
@@ -91,7 +90,7 @@ export default function SocialMediaPage() {
             <p className="mt-10 max-w-2xl text-charcoal-muted leading-relaxed">
               Creative samples and campaign work live in{" "}
               <a
-                href="/work"
+                href="/#work"
                 className="font-medium text-button underline-offset-4 hover:underline"
               >
                 Our Work
@@ -109,13 +108,6 @@ export default function SocialMediaPage() {
           </FadeIn>
         </div>
       </section>
-
-      <CTABanner
-        title="Ready for a feed that matches your stage presence?"
-        description="Tell us about your art form, upcoming shows, and where you need help — branding, reels, or event promotion."
-        primary={{ href: "/contact?service=social", label: "Plan My Content" }}
-        secondary={{ href: site.whatsapp, label: "WhatsApp Us", external: true }}
-      />
     </>
   );
 }

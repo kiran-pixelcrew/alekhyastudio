@@ -68,7 +68,7 @@ export function NavSlideText({
   className?: string;
 }) {
   return (
-    <span className={["nav-slide", className].join(" ")}>
+    <span className={["nav-slide text-[0.95rem]", className].join(" ")}>
       <span className="nav-slide-track">
         <span className="nav-slide-copy">{children}</span>
         <span className="nav-slide-copy" aria-hidden>

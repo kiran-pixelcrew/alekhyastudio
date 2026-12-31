@@ -15,13 +15,13 @@ export function CTABanner({
   secondary,
 }: CTABannerProps) {
   return (
-    <section className="bg-charcoal px-6 py-16 text-cream md:py-20">
-      <FadeIn className="mx-auto flex max-w-7xl flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-        <div className="max-w-xl">
-          <h2 className="font-display text-3xl tracking-tight text-cream md:text-5xl">
+    <section className="bg-charcoal px-6 pt-16 pb-8 text-cream md:pt-24 md:pb-10">
+      <FadeIn className="mx-auto flex max-w-7xl flex-col items-start gap-8 xl:flex-row xl:items-center xl:justify-between">
+        <div className="min-w-0 md:flex-1">
+          <h2 className="whitespace-nowrap font-display text-[1.4rem] tracking-tight text-cream sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-5xl">
             {title}
           </h2>
-          <p className="mt-4 text-cream/65">{description}</p>
+          <p className="mt-4 max-w-xl text-sm text-cream/65">{description}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button

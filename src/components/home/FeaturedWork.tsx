@@ -15,7 +15,7 @@ export function FeaturedWork({ items }: FeaturedWorkProps) {
         <PhotoBento items={items} />
         <FadeIn>
           <div className="mt-10 flex justify-start">
-            <Button href="/work" variant="secondary" size="lg">
+            <Button href="/#work" variant="secondary" size="lg">
               See all work ↗
             </Button>
           </div>

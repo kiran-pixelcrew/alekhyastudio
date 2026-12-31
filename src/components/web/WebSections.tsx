@@ -70,7 +70,7 @@ export function PricingTiers() {
             </ul>
             <div className="mt-8">
               <Button
-                href="/contact?service=web"
+                href="https://wa.me/9986563999"
                 variant={tier.highlighted ? "primary" : "ghost"}
                 className="w-full"
               >

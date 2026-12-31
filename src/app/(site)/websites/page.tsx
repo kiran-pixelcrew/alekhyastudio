@@ -4,9 +4,7 @@ import { Button } from "@/components/shared/Button";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProcessSteps } from "@/components/web/WebSections";
-import { CTABanner } from "@/components/shared/CTABanner";
 import { getService } from "@/data/services";
-import { site } from "@/data/site";
 
 const service = getService("websites&portfolios");
 
@@ -27,7 +25,7 @@ export default function WebsitesPage() {
           <Button href={service.cta.href} variant="primary" size="lg">
             {service.cta.label}
           </Button>
-          <Button href="/work" variant="secondary" size="lg">
+          <Button href="/#work" variant="secondary" size="lg">
             See Our Work
           </Button>
         </div>
@@ -54,7 +52,7 @@ export default function WebsitesPage() {
             <p className="mt-10 max-w-2xl text-charcoal-muted leading-relaxed">
               Browse live portfolio websites we&apos;ve built in{" "}
               <a
-                href="/work"
+                href="/#work"
                 className="font-medium text-button underline-offset-4 hover:underline"
               >
                 Our Work
@@ -77,13 +75,6 @@ export default function WebsitesPage() {
           </div>
         </div>
       </section>
-
-      <CTABanner
-        title="Ready for a portfolio that matches your stage presence?"
-        description="Get a quote for dancer, choreographer, guru, or academy websites built for enquiries."
-        primary={{ href: "/contact?service=web", label: "Build My Portfolio" }}
-        secondary={{ href: site.whatsapp, label: "WhatsApp Us", external: true }}
-      />
     </>
   );
 }

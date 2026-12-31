@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/shared/Button";
-import { CTABanner } from "@/components/shared/CTABanner";
 import { LetterReveal } from "@/components/shared/LetterReveal";
 import { about } from "@/data/about";
 import { site } from "@/data/site";
@@ -110,19 +109,12 @@ export default async function AboutPage() {
           </FadeIn>
 
           <FadeIn className="mt-12">
-            <Button href="/contact" variant="primary" size="lg" arrow>
+            <Button href={site.whatsapp} external variant="primary" size="lg" arrow>
               Book your event
             </Button>
           </FadeIn>
         </div>
       </section>
-
-      <CTABanner
-        title="Work with Alekhya Studio"
-        description={`Based in ${site.location} — serving dancers, choreographers, gurus, and academies across India.`}
-        primary={{ href: "/contact", label: "Get in touch" }}
-        secondary={{ href: site.whatsapp, label: "WhatsApp Us", external: true }}
-      />
     </>
   );
 }

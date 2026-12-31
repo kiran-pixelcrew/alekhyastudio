@@ -91,22 +91,6 @@ const featuredLayouts: Record<number, string[]> = {
   ],
 };
 
-export type PhotoSection<T> = {
-  items: T[];
-  startIndex: number;
-};
-
-/** Photography gallery repeats one layout: a row of three equal portraits. */
-export function groupPhotoSections<T>(items: T[]): PhotoSection<T>[] {
-  const sections: PhotoSection<T>[] = [];
-
-  for (let index = 0; index < items.length; index += 3) {
-    sections.push({ items: items.slice(index, index + 3), startIndex: index });
-  }
-
-  return sections;
-}
-
 export function getFeaturedBentoClass(
   index: number,
   total: number,

@@ -6,6 +6,7 @@ type PageHeroProps = {
   title: string;
   description: string;
   children?: ReactNode;
+  flushBottom?: boolean;
 };
 
 export function PageHero({
@@ -13,9 +14,14 @@ export function PageHero({
   title,
   description,
   children,
+  flushBottom = false,
 }: PageHeroProps) {
   return (
-    <section className="bg-cream px-5 pb-10 pt-28 md:px-8 md:pb-14 md:pt-36">
+    <section
+      className={`bg-cream px-5 pt-28 md:px-8 md:pt-36 ${
+        flushBottom ? "pb-0" : "pb-16 md:pb-24"
+      }`}
+    >
       <div className="mx-auto max-w-7xl">
         <p
           className="hero-fade text-sm text-charcoal-muted"

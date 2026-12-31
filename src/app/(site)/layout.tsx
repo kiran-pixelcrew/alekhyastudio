@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { FinalCTA } from "@/components/home/FinalCTA";
 
 export default function SiteLayout({
   children,
@@ -16,6 +17,7 @@ export default function SiteLayout({
       <main id="main" className="flex-1">
         {children}
       </main>
+      <FinalCTA />
       <Footer />
       <WhatsAppFloat />
     </>

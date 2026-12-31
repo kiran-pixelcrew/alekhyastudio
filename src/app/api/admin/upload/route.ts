@@ -50,7 +50,10 @@ export async function POST(request: Request) {
   try {
     const cloudinary = getCloudinary();
     const result = await cloudinary.uploader.upload(dataUri, {
-      folder: `alekhyastudio/${folder}`,
+      folder:
+        folder === "hero" && heroTarget === "mobile"
+          ? "alekhyastudio/hero/mobile"
+          : `alekhyastudio/${folder}`,
       resource_type: "image",
     });
 

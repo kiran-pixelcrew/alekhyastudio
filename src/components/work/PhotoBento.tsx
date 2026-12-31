@@ -9,7 +9,6 @@ import {
 } from "react";
 import { GalleryLightbox } from "@/components/work/GalleryLightbox";
 import type { WorkItem } from "@/data/work";
-import { groupPhotoSections } from "@/lib/bentoGrid";
 
 export type PhotoBentoItem = {
   id: string;
@@ -148,7 +147,6 @@ export function PhotoBento({
     setLayoutItems(items);
   }
 
-  const sections = groupPhotoSections(layoutItems);
   const editMode = editable && editing;
   const selectedItem =
     layoutItems.find((item) => item.id === selectedId) ?? layoutItems[0] ?? null;
@@ -428,14 +426,8 @@ export function PhotoBento({
         ref={wrapRef}
         className={`photo-bento-wrap${editMode ? " is-editing" : ""}`}
       >
-        {sections.map((section) => (
-          <ul
-            key={section.startIndex}
-            className="photo-section photo-section-trio"
-          >
-            {section.items.map((item, slotIndex) => {
-              const index = section.startIndex + slotIndex;
-
+        <ul className="photo-section photo-section-trio">
+            {layoutItems.map((item, index) => {
               return (
                 <li
                   key={item.id}
@@ -590,8 +582,7 @@ export function PhotoBento({
                 </li>
               );
             })}
-          </ul>
-        ))}
+        </ul>
       </div>
 
       {lightboxIndex !== null ? (

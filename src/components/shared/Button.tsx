@@ -67,7 +67,7 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
   const content = renderButtonContent(children, arrow);
 
   if ("href" in props && props.href) {
-    if (props.external) {
+    if (props.external || /^https?:\/\//.test(props.href)) {
       return (
         <a
           href={props.href}

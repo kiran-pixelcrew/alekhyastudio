@@ -4,7 +4,7 @@ import { whyAlekhya } from "@/data/site";
 
 export function WhyAlekhya() {
   return (
-    <section className="px-5 py-20 md:px-8 md:py-28">
+    <section className="px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[minmax(0,0.35fr)_minmax(0,1fr)] md:gap-16">
         <FadeIn>
           <p className="text-sm text-charcoal-muted">{whyAlekhya.eyebrow}</p>

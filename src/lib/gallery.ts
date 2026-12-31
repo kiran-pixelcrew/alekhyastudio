@@ -70,15 +70,18 @@ export async function getSelectedHeroSlides(): Promise<HeroSlide[]> {
       return getStaticHeroSlides();
     }
 
-    return images.map((image, index) => ({
-      id: String(image._id),
-      desktop: image.secureUrl,
-      mobile: image.secureUrl,
-      alt: image.alt || `Hero image ${index + 1}`,
-      screen: heroScreenForImage(image),
-      desktopPosition: image.desktopPosition || undefined,
-      mobilePosition: image.mobilePosition || undefined,
-    }));
+    return images.map((image, index) => {
+      const screen = heroScreenForImage(image);
+      return {
+        id: String(image._id),
+        desktop: image.secureUrl,
+        mobile: image.secureUrl,
+        alt: image.alt || `Hero image ${index + 1}`,
+        screen,
+        desktopPosition: image.desktopPosition || undefined,
+        mobilePosition: image.mobilePosition || undefined,
+      };
+    });
   } catch (error) {
     console.error("Failed to load hero images from database:", error);
     return getStaticHeroSlides();

@@ -21,8 +21,8 @@ export const heroContent = {
   subheadline: "Let's make your next performance last.",
   lineOne: "We capture dance the way artists live it.",
   lineTwo: "Let's make your next performance last.",
-  primaryCta: { label: "Book your event", href: "/contact" },
-  secondaryCta: { label: "See the work", href: "/work" },
+  primaryCta: { label: "Book your event", href: "https://wa.me/9986563999", external: true },
+  secondaryCta: { label: "See the work", href: "/#work" },
 } as const;
 
 export const whyAlekhya = {
@@ -92,10 +92,10 @@ export const serviceNavLinks = [
 ] as const;
 
 export const navLinks = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "Behind the lens" },
 ] as const;
+
+export const servicesNavLabel = "What We Do";
 
 export const footerLinks = [
   {
@@ -111,8 +111,7 @@ export const footerLinks = [
     title: "Studio",
     links: [
       { href: "/about", label: "About the Studio" },
-      { href: "/work", label: "Our Work" },
-      { href: "/contact", label: "Contact" },
+      { href: "/#work", label: "Our Work" },
       { href: site.instagram, label: "Instagram", external: true },
       { href: site.whatsapp, label: "WhatsApp", external: true },
     ],

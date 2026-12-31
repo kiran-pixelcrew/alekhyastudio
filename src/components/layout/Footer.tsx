@@ -20,13 +20,14 @@ function InstagramIcon({ className }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="bg-charcoal text-cream">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <div className="px-5 md:px-8">
+        <div className="mx-auto max-w-7xl py-16 md:py-24">
         <FadeIn>
           <h2 className="max-w-3xl font-display text-4xl tracking-tight text-cream md:text-6xl">
             Let&apos;s start creating together
           </h2>
           <div className="mt-8">
-            <Button href="/contact" variant="secondary" size="lg">
+            <Button href={site.whatsapp} external variant="secondary" size="lg">
               Let&apos;s talk ↗
             </Button>
           </div>
@@ -116,6 +117,7 @@ export function Footer() {
               WhatsApp
             </a>
           </div>
+        </div>
         </div>
       </div>
     </footer>

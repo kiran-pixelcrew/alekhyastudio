@@ -6,7 +6,7 @@ export function FinalCTA() {
     <CTABanner
       title="Start Your Creative Journey"
       description="Tell us what you're creating—we'll take care of the rest. Whether it's dance photography, videography, a portfolio website, or a complete creative identity, we're here to make the journey seamless—from your first idea to the final applause."
-      primary={{ href: "/contact", label: "Book your event" }}
+      primary={{ href: site.whatsapp, label: "Book your event", external: true }}
       secondary={{ href: site.whatsapp, label: "WhatsApp Us", external: true }}
     />
   );

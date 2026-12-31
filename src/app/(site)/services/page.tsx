@@ -3,7 +3,6 @@ import Link from "next/link";
 import { PageHero } from "@/components/shared/PageHero";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/shared/Button";
-import { CTABanner } from "@/components/shared/CTABanner";
 import { services } from "@/data/services";
 import { site, threeCrafts } from "@/data/site";
 
@@ -20,7 +19,7 @@ export default function ServicesPage() {
         title={threeCrafts.title}
         description={threeCrafts.intro}
       >
-        <Button href="/contact" variant="primary" size="lg" arrow>
+        <Button href={site.whatsapp} external variant="primary" size="lg" arrow>
           Book your event
         </Button>
       </PageHero>
@@ -83,13 +82,6 @@ export default function ServicesPage() {
           </FadeIn>
         </div>
       </section>
-
-      <CTABanner
-        title="Not sure where to begin?"
-        description="Many clients need photography and videography together — tell us about your show and we'll map the right path."
-        primary={{ href: "/contact", label: "Book your event" }}
-        secondary={{ href: site.whatsapp, label: "WhatsApp Us", external: true }}
-      />
     </>
   );
 }

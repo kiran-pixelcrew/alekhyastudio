@@ -19,18 +19,19 @@ export default function PhotographyPage() {
         eyebrow={service.eyebrow}
         title={service.tagline}
         description={service.description}
+        flushBottom
       >
         <div className="flex flex-wrap gap-3">
           <Button href={service.cta.href} variant="primary" size="lg">
             {service.cta.label}
           </Button>
-          <Button href="/work" variant="secondary" size="lg">
+          <Button href="/#work" variant="secondary" size="lg">
             See Our Work
           </Button>
         </div>
       </PageHero>
 
-      <section className="px-5 py-16 md:px-8 md:py-24">
+      <section className="px-5 pt-[40px] pb-16 md:px-8 md:pb-24">
         <FadeIn className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="What We Capture"
@@ -57,7 +58,7 @@ export default function PhotographyPage() {
           <p className="mt-6 max-w-2xl text-charcoal-muted leading-relaxed">
             Browse our photography in{" "}
             <a
-              href="/work"
+              href="/#work"
               className="font-medium text-button underline-offset-4 hover:underline"
             >
               Our Work

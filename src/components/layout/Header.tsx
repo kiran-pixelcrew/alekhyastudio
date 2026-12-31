@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navLinks, serviceNavLinks, site } from "@/data/site";
+import { navLinks, serviceNavLinks, servicesNavLabel, site } from "@/data/site";
 import { Button } from "@/components/shared/Button";
 import { NavSlideLink, NavSlideText } from "@/components/shared/NavSlideLink";
 import Image from "next/image";
@@ -43,7 +43,8 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-cream/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
+      <div className="px-5 md:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between md:h-20">
         <Link
           href="/"
           className="font-display flex items-center gap-2 text-xl tracking-tight text-charcoal md:text-[1.35rem]"
@@ -64,22 +65,15 @@ export function Header() {
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex"
           aria-label="Primary"
         >
-          <NavSlideLink
-            href="/work"
-            active={pathname === "/work" || pathname.startsWith("/work/")}
-            onClick={closeMenus}
-          >
-            Work
-          </NavSlideLink>
           <div ref={servicesRef} className="relative">
             <button
               type="button"
-              className="group inline-flex items-center gap-1 text-charcoal"
+              className="group inline-flex items-center gap-1 text-[0.95rem] text-charcoal"
               aria-expanded={servicesOpen}
               aria-haspopup="true"
               onClick={() => setServicesOpen((value) => !value)}
             >
-              <NavSlideText>Services</NavSlideText>
+              <NavSlideText>{servicesNavLabel}</NavSlideText>
               <span aria-hidden className="text-[0.65rem]">
                 ▾
               </span>
@@ -99,25 +93,23 @@ export function Header() {
               </div>
             ) : null}
           </div>
-          {navLinks
-            .filter((link) => link.href !== "/work")
-            .map((link) => (
-              <NavSlideLink
-                key={link.href}
-                href={link.href}
-                active={
-                  pathname === link.href ||
-                  pathname.startsWith(`${link.href}/`)
-                }
-                onClick={closeMenus}
-              >
-                {link.label}
-              </NavSlideLink>
-            ))}
+          {navLinks.map((link) => (
+            <NavSlideLink
+              key={link.href}
+              href={link.href}
+              active={
+                pathname === link.href ||
+                pathname.startsWith(`${link.href}/`)
+              }
+              onClick={closeMenus}
+            >
+              {link.label}
+            </NavSlideLink>
+          ))}
         </nav>
 
         <div className="hidden lg:block">
-          <Button href="/contact" variant="primary" size="sm">
+          <Button href={site.whatsapp} external variant="primary" size="sm">
             Let&apos;s talk ↗
           </Button>
         </div>
@@ -152,6 +144,7 @@ export function Header() {
             />
           </span>
         </button>
+        </div>
       </div>
 
       <div
@@ -163,23 +156,17 @@ export function Header() {
       >
         <div>
           <nav
-            className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-6"
+            className="px-5 py-6"
             aria-label="Mobile"
           >
-            <Link
-              href="/work"
-              className="rounded-xl px-3 py-3 text-lg text-charcoal transition hover:bg-cream-soft"
-              onClick={closeMenus}
-            >
-              Work
-            </Link>
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
             <button
               type="button"
               className="flex items-center justify-between rounded-xl px-3 py-3 text-lg text-charcoal transition hover:bg-cream-soft"
               aria-expanded={mobileServicesOpen}
               onClick={() => setMobileServicesOpen((value) => !value)}
             >
-              Services
+              {servicesNavLabel}
               <span aria-hidden className="text-sm">
                 {mobileServicesOpen ? "▴" : "▾"}
               </span>
@@ -199,22 +186,21 @@ export function Header() {
               </div>
             ) : null}
 
-            {navLinks
-              .filter((link) => link.href !== "/work")
-              .map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-xl px-3 py-3 text-lg text-charcoal transition hover:bg-cream-soft"
-                  onClick={closeMenus}
-                >
-                  {link.label}
-                </Link>
-              ))}
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="rounded-xl px-3 py-3 text-lg text-charcoal transition hover:bg-cream-soft"
+                onClick={closeMenus}
+              >
+                {link.label}
+              </Link>
+            ))}
             <div className="mt-4 px-3">
-              <Button href="/contact" variant="primary" className="w-full">
+              <Button href={site.whatsapp} external variant="primary" className="w-full">
                 Let&apos;s talk ↗
               </Button>
+            </div>
             </div>
           </nav>
         </div>
