@@ -39,7 +39,7 @@ export default async function AboutPage() {
                 priority
               />
             </div>
-            <div className="mt-5 w-full text-left">
+            <div className="mt-5 w-full text-justify">
               <p className="font-display text-2xl leading-tight text-charcoal">
                 {about.founder.name}
               </p>
@@ -49,12 +49,12 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          <div className="self-start text-left">
+          <div className="self-start text-justify">
             <h1 className="max-w-4xl font-display text-4xl leading-[1.12] tracking-tight text-charcoal sm:text-5xl md:text-6xl">
               <LetterReveal text="About Alekhya Studio" delay={80} />
             </h1>
             <p
-              className="hero-fade mt-10 max-w-2xl text-base leading-relaxed text-charcoal-muted md:text-lg"
+              className="hero-fade mt-4 max-w-2xl text-base leading-relaxed text-charcoal-muted md:text-lg"
               style={{ animationDelay: "220ms" }}
             >
               Artists creating for artists—bringing your performances,
@@ -62,7 +62,7 @@ export default async function AboutPage() {
               films, and digital experiences.
             </p>
 
-            <FadeIn className="mt-10">
+            <FadeIn className="mt-4">
               <div className="space-y-10 text-lg leading-relaxed text-charcoal-muted">
                 {about.intro.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
