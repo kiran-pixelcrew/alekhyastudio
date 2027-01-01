@@ -1,7 +1,6 @@
 import { unstable_noStore as noStore } from "next/cache";
 import { about } from "@/data/about";
 import type { HeroSlide } from "@/data/hero";
-import { getHeroSlides as getStaticHeroSlides } from "@/data/hero";
 import type { BentoAspect } from "@/lib/bentoGrid";
 import { heroScreenForImage } from "@/lib/gallery-folders";
 
@@ -52,7 +51,7 @@ export async function getSelectedHeroSlides(): Promise<HeroSlide[]> {
 
   try {
     if (!process.env.MONGODB_URI) {
-      return getStaticHeroSlides();
+      return [];
     }
 
     const { connectDb } = await import("@/lib/db");
@@ -67,7 +66,7 @@ export async function getSelectedHeroSlides(): Promise<HeroSlide[]> {
       .lean();
 
     if (images.length === 0) {
-      return getStaticHeroSlides();
+      return [];
     }
 
     return images.map((image, index) => {
@@ -84,7 +83,7 @@ export async function getSelectedHeroSlides(): Promise<HeroSlide[]> {
     });
   } catch (error) {
     console.error("Failed to load hero images from database:", error);
-    return getStaticHeroSlides();
+    return [];
   }
 }
 

@@ -65,6 +65,9 @@ export function Header() {
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex"
           aria-label="Primary"
         >
+          <NavSlideLink href="/" active={pathname === "/"} onClick={closeMenus}>
+            Home
+          </NavSlideLink>
           <div ref={servicesRef} className="relative">
             <button
               type="button"
@@ -160,6 +163,13 @@ export function Header() {
             aria-label="Mobile"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            <Link
+              href="/"
+              className="rounded-xl px-3 py-3 text-lg text-charcoal transition hover:bg-cream-soft"
+              onClick={closeMenus}
+            >
+              Home
+            </Link>
             <button
               type="button"
               className="flex items-center justify-between rounded-xl px-3 py-3 text-lg text-charcoal transition hover:bg-cream-soft"
