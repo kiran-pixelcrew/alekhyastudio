@@ -54,7 +54,7 @@ export default async function AboutPage() {
               <LetterReveal text="About Alekhya Studio" delay={80} />
             </h1>
             <p
-              className="hero-fade mt-4 max-w-2xl text-base leading-relaxed text-charcoal-muted md:text-lg"
+              className="hero-fade mt-10 max-w-2xl text-base leading-relaxed text-charcoal-muted md:text-lg"
               style={{ animationDelay: "220ms" }}
             >
               Artists creating for artists—bringing your performances,
@@ -63,7 +63,7 @@ export default async function AboutPage() {
             </p>
 
             <FadeIn className="mt-10">
-              <div className="space-y-6 text-lg leading-relaxed text-charcoal-muted">
+              <div className="space-y-10 text-lg leading-relaxed text-charcoal-muted">
                 {about.intro.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -77,7 +77,7 @@ export default async function AboutPage() {
             </FadeIn>
 
             <FadeIn>
-              <div className="mt-10 space-y-6 text-lg leading-relaxed text-charcoal-muted">
+              <div className="mt-10 space-y-10 text-lg leading-relaxed text-charcoal-muted">
                 {about.story.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
