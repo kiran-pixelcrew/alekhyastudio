@@ -77,7 +77,7 @@ export default async function AboutPage() {
             </FadeIn>
 
             <FadeIn>
-              <div className="mt-10 space-y-5 text-lg leading-relaxed text-charcoal-muted">
+              <div className="mt-5 space-y-5 text-lg leading-relaxed text-charcoal-muted">
                 {about.story.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
